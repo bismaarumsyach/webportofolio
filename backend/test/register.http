@@ -1,0 +1,9 @@
+### REGISTER
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+  "username": "Bisma Arumsyach",
+  "email": "bismaarumsyach@gmail.com",
+  "password": "satuakunaja"
+}

@@ -1,0 +1,12 @@
+POST http://localhost:5000/projects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJiaXNtYWFydW1zeWFjaEBnbWFpbC5jb20iLCJpYXQiOjE3NjgzODQyOTMsImV4cCI6MTc2ODQ3MDY5M30.dI-gKfp78den-5LGlsWpkbjWroROUbuREgiCy_iAm88
+
+{
+  "title": "Portfolio Website",
+  "shortDescription": "Admin secured portfolio",
+  "description": "Fullstack portfolio with Next.js & Express",
+  "skills": ["Next.js", "Express", "Prisma"],
+  "tags": ["Fullstack", "Backend"]
+}
+

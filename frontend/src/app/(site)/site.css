@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* THEME KHUSUS WEBSITE */
+@theme {
+  --container-screen-xl: 75rem;
+  --container-screen-2xl: 83.75rem;
+
+  --shadow-cause-shadow: 0px 4px 17px 0px #00000008;
+  --shadow-linckedin: 0px 19px 30px 0px #00000033;
+  --shadow-manage-shadow: 0px 4px 5px 1px #c1c1c159;
+  --shadow-testimonial: 0px 5px 10px 0px #5968760d;
+
+  --transition-duration-150: 150ms;
+
+  --spacing-25: 35.625rem;
+  --spacing-29: 28rem;
+  --spacing-45: 45rem;
+  --spacing-50: 50rem;
+  --spacing-51: 54.375rem;
+  --spacing-85: 21rem;
+  --spacing-94: 22.5rem;
+  --spacing-120: 120rem;
+
+  --color-primary: #0066ff;
+  --color-purple: #1e013a;
+  --color-grey: #f4f5f6;
+  --color-border: #dbdbdb;
+  --color-darkmode: #00224a;
+  --color-deep-slate: #02398a;
+
+  --text-80: 5rem;
+  --text-65: 4.063rem;
+
+  --background-image-faq-bg: url('/images/faq/swirl.png');
+}
+
+/* BASE STYLE KHUSUS WEBSITE */
+@layer base {
+  section {
+    @apply py-20;
+  }
+
+  h1 {
+    @apply text-black text-6xl sm:text-80 font-bold;
+  }
+
+  h2 {
+    @apply text-black text-5xl lg:text-65 font-bold;
+  }
+
+  h3 {
+    @apply text-black text-4xl lg:text-6xl font-semibold;
+  }
+
+  h4 {
+    @apply text-black text-3xl lg:text-4xl font-semibold;
+  }
+
+  h5 {
+    @apply text-black text-2xl font-semibold;
+  }
+
+  h6 {
+    @apply text-black text-xl;
+  }
+}
+
+/* KOMPONEN KHUSUS WEBSITE */
+.bg-joinus {
+  background-image: url('/images/joinus/horn.svg'),
+    url('/images/joinus/paint.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position: 90% 100%, 2% 18%;
+}

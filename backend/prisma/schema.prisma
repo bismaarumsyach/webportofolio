@@ -1,0 +1,126 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+////////////////////
+/// AUTH / ADMIN ///
+////////////////////
+model User {
+  id       Int    @id @default(autoincrement())
+  username String
+  email    String @unique
+  password String
+}
+
+////////////////
+/// SKILLS ///
+////////////////
+model SkillCategory {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  skills Skill[]
+}
+
+model Skill {
+  id         Int           @id @default(autoincrement())
+  name       String
+  categoryId Int
+  category   SkillCategory @relation(fields: [categoryId], references: [id])
+
+  projectSkills ProjectSkill[]
+}
+
+////////////////
+/// PROJECT ///
+////////////////
+model Project {
+  id               Int     @id @default(autoincrement())
+  title            String
+  shortDescription String
+  description      String
+  coverImage       String?
+  isFeatured       Boolean @default(false)
+
+  // ✅ BACK RELATIONS (WAJIB)
+  images ProjectImage[]
+  tags   ProjectTagMap[]
+  skills ProjectSkill[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProjectImage {
+  id        Int    @id @default(autoincrement())
+  projectId Int
+  imageUrl  String
+  caption   String
+
+  project Project @relation(fields: [projectId], references: [id])
+}
+
+////////////////
+/// TAGS ///
+////////////////
+model ProjectTag {
+  id   Int             @id @default(autoincrement())
+  name String          @unique
+  maps ProjectTagMap[]
+}
+
+model ProjectTagMap {
+  projectId Int
+  tagId     Int
+
+  project Project    @relation(fields: [projectId], references: [id])
+  tag     ProjectTag @relation(fields: [tagId], references: [id])
+
+  @@id([projectId, tagId])
+}
+
+////////////////
+/// SKILL MAP ///
+////////////////
+model ProjectSkill {
+  projectId Int
+  skillId   Int
+
+  project Project @relation(fields: [projectId], references: [id])
+  skill   Skill   @relation(fields: [skillId], references: [id])
+
+  @@id([projectId, skillId])
+}
+
+////////////////
+/// CERTIFICATE ///
+////////////////
+model Certificate {
+  id       Int      @id @default(autoincrement())
+  title    String
+  issuer   String
+  issuedAt DateTime
+  imageUrl String
+}
+
+////////////////
+/// EXPERIENCE ///
+////////////////
+model Experience {
+  id          Int       @id @default(autoincrement())
+  role        String
+  company     String
+  description String
+  startDate   DateTime
+  endDate     DateTime?
+}

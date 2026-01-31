@@ -1,0 +1,11 @@
+### LOGIN
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "bismaarumsyach@gmail.com",
+  "password": "satuakunaja"
+}
+
+### GET ME
+GET http://localhost:5000/auth/me
